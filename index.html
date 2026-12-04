@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyBuddy</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="app-header">
+      <h1>StudyBuddy</h1>
+      <p class="subtitle">
+        Enter a topic or paste your notes to generate a concise summary, key concepts, and practice questions.
+      </p>
+    </header>
+
+    <section class="card input-card">
+      <div class="field">
+        <label for="topicInput">Topic</label>
+        <input
+          id="topicInput"
+          type="text"
+          placeholder="e.g., Chemical Equilibrium, Integration by Parts, Macroeconomics, Electromagnetism..."
+        />
+      </div>
+
+      <div class="field">
+        <label for="notesInput">Notes</label>
+        <textarea
+          id="notesInput"
+          rows="6"
+          placeholder="Paste your lecture notes or textbook excerpts here (optional if a topic is entered above)..."
+        ></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="academicLevelSelect">Academic Level</label>
+          <select id="academicLevelSelect">
+            <option value="Grades 6–8">Grades 6–8</option>
+            <option value="Grades 9–10">Grades 9–10</option>
+            <option value="Grades 11–12" selected>Grades 11–12</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Difficulty</span>
+          <div class="radio-group" role="radiogroup" aria-label="Difficulty">
+            <label class="radio-pill">
+              <input type="radio" name="difficulty" value="Easy" />
+              <span>Easy</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="difficulty" value="Medium" checked />
+              <span>Medium</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="difficulty" value="Hard" />
+              <span>Hard</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="questionModeSelect">Practice Questions</label>
+          <select id="questionModeSelect">
+            <option value="MCQs Only" selected>MCQs Only</option>
+            <option value="Written Questions">Written Questions</option>
+            <option value="Mixed (MCQs + Written)">Mixed (MCQs + Written)</option>
+            <option value="None">None</option>
+          </select>
+        </div>
+
+        <div class="field toggles-col">
+          <label class="toggle-row">
+            <input id="chapterPdfToggle" type="checkbox" />
+            <span>Full Chapter Summary (PDF)</span>
+          </label>
+          <label class="toggle-row">
+            <input id="pyqPdfToggle" type="checkbox" />
+            <span>Previous Year Question Paper (PDF)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="generateBtn" type="button" class="btn-primary">Generate</button>
+      </div>
+    </section>
+
+    <div id="statusBanner" class="banner hidden" role="status"></div>
+    <div id="spinnerBox" class="card spinner-box hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <span id="spinnerText">Generating study material with Gemini...</span>
+    </div>
+
+    <section id="resultsSection" class="results hidden">
+      <div id="statChips" class="stat-chips"></div>
+
+      <div id="sampleNotice" class="banner info hidden">
+        Showing a sample because the AI is busy.
+      </div>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <p id="summaryText" class="summary-text"></p>
+
+        <div class="grid-2 pdf-actions">
+          <div id="chapterPdfArea"></div>
+          <div id="pyqPdfArea"></div>
+        </div>
+
+        <h2>Key Terms &amp; Formulas</h2>
+        <ul id="keyTermsList" class="key-terms-list"></ul>
+      </section>
+
+      <div id="quizErrorArea" class="card hidden"></div>
+
+      <section id="writtenSection" class="card hidden">
+        <h2>Practice Questions (Written)</h2>
+        <div id="writtenContainer"></div>
+      </section>
+
+      <section id="quizSection" class="card hidden">
+        <div class="quiz-header">
+          <h2>Practice Quiz</h2>
+          <span id="quizProgressChip" class="chip">0 / 5 answered</span>
+        </div>
+        <div class="progress-track">
+          <div id="quizProgressBar" class="progress-fill"></div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="grid-2 quiz-buttons">
+          <button id="submitQuizBtn" type="button" class="btn-primary">Submit Answers</button>
+          <button id="newQuizBtn" type="button" class="btn-secondary">Generate New Quiz</button>
+        </div>
+
+        <div id="quizResultsArea" class="hidden"></div>
+      </section>
+    </section>
+
+    <footer class="app-footer">
+      AI-generated content may contain errors. Verify key concepts and formulas against your course materials.
+    </footer>
+  </main>
+</body>
+</html>

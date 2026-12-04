@@ -1,0 +1,16 @@
+[server]
+address = "0.0.0.0"
+port = 8501
+# Optional: allow any origin
+enableCORS = false
+enableXsrfProtection = false
+
+[theme]
+base = "dark"
+primaryColor = "#5B8DEF"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#16212F"
+textColor = "#E6EDF7"
+
+[client]
+toolbarMode = "minimal"

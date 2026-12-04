@@ -1,0 +1,11 @@
+.env
+.env.local
+secrets.toml
+secrets_2.toml
+.streamlit/secrets.toml
+users.db
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
